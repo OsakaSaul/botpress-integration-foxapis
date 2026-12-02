@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "lib": ["es2022", "dom"],
+    "module": "NodeNext",
+    "target": "es2022",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "outDir": "dist",
+    "types": ["node"],
+    "paths": { "*": ["./*"] }
+  },
+  "include": [".botpress/**/*", "src/**/*", "tests/**/*", "*.ts"]
+}

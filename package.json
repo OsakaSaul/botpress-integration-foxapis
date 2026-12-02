@@ -1,0 +1,21 @@
+{
+  "name": "botpress-integration-foxapis",
+  "version": "0.1.0",
+  "description": "FoxAPIs integration for Botpress: company, person, funding, layoff and executive-change records",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "bp build",
+    "check:type": "tsc --noEmit",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@botpress/sdk": "latest"
+  },
+  "devDependencies": {
+    "@botpress/cli": "latest",
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^2"
+  }
+}

@@ -1,6 +1,6 @@
 # botpress-integration-foxapis
 
-Botpress integration for [FoxAPIs](https://foxapis.com/docs): find a work email, enrich a person, list SEC Form D raises, list US WARN layoff notices, list Form 8-K executive changes. The user pastes their own FoxAPIs key in the integration settings.
+Botpress integration for [FoxAPIs](https://foxapis.com/docs?ref=gh-botpress): find a work email, enrich a person, list SEC Form D raises, list US WARN layoff notices, list Form 8-K executive changes. The user pastes their own FoxAPIs key in the integration settings.
 
 ## Build and test
 

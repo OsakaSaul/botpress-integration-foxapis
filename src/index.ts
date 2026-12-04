@@ -11,7 +11,7 @@ const run = async <T>(action: () => Promise<T>): Promise<T> => {
 }
 
 export default new bp.Integration({
-  register: async () => {},
+  register: async ({ ctx }) => run(() => new FoxAPIsClient(ctx.configuration.apiKey).checkKey()),
   unregister: async () => {},
   actions: {
     findWorkEmail: async ({ ctx, input }) =>

@@ -2,11 +2,25 @@ const BASE_URL = 'https://api.foxapis.com'
 
 export type Params = Record<string, string | number | undefined>
 
+export const KEY_REJECTED =
+  'That FoxAPIs key was not accepted. Create or copy a key at https://foxapis.com/account/?ref=botpress'
+
 export class FoxAPIsClient {
   public constructor(
     private readonly _apiKey: string,
     private readonly _baseUrl: string = BASE_URL
   ) {}
+
+  /** One free authenticated read: it proves the key without spending credits. */
+  public async checkKey(): Promise<void> {
+    try {
+      await this._request('GET', '/v1/util/platforms')
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      if (/answered 40[13]:/.test(message)) throw new Error(KEY_REJECTED)
+      throw new Error(`The FoxAPIs key could not be checked. Try again in a moment. ${message}`)
+    }
+  }
 
   public async post(path: string, body: Record<string, unknown>): Promise<unknown> {
     return this._request('POST', path, clean(body))

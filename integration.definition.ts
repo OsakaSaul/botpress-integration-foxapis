@@ -15,7 +15,7 @@ export default new IntegrationDefinition({
         .string()
         .min(1, 'API key is required')
         .title('API key')
-        .describe('Your FoxAPIs API key. A key with free starting credits: https://foxapis.com/trial'),
+        .describe('Your FoxAPIs API key. A key with free starting credits: https://foxapis.com/trial/?ref=botpress'),
     }),
   },
   actions: {

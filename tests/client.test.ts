@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { FoxAPIsClient, toRecords } from '../src/client'
+import { FoxAPIsClient, toRecords, KEY_REJECTED } from '../src/client'
 
 const reply = (body: unknown, status = 200) => ({
   ok: status < 400,
@@ -32,6 +32,31 @@ describe('FoxAPIsClient', () => {
   it('raises the API status in the error', async () => {
     fetchMock.mockResolvedValue(reply({ detail: 'no credits' }, 402))
     await expect(new FoxAPIsClient('demo').get('/v1/layoffs/list', {})).rejects.toThrow('402')
+  })
+})
+
+describe('checkKey', () => {
+  const fetchMock = vi.fn()
+  beforeEach(() => {
+    fetchMock.mockReset()
+    vi.stubGlobal('fetch', fetchMock)
+  })
+
+  it('passes with one read of the free endpoint', async () => {
+    fetchMock.mockResolvedValue(reply({ platforms: [] }))
+    await new FoxAPIsClient('demo').checkKey()
+    expect(fetchMock.mock.calls).toHaveLength(1)
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.foxapis.com/v1/util/platforms')
+  })
+
+  it.each([401, 403])('says the key was not accepted on %i', async (status) => {
+    fetchMock.mockResolvedValue(reply({ detail: 'no' }, status))
+    await expect(new FoxAPIsClient('demo').checkKey()).rejects.toThrow(KEY_REJECTED)
+  })
+
+  it('does not blame the key for another failure', async () => {
+    fetchMock.mockResolvedValue(reply({ detail: 'down' }, 503))
+    await expect(new FoxAPIsClient('demo').checkKey()).rejects.toThrow('could not be checked')
   })
 })
 

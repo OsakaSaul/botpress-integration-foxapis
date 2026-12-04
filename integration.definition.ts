@@ -3,7 +3,7 @@ import { z, IntegrationDefinition } from '@botpress/sdk'
 const records = z.array(z.record(z.any())).title('Records').describe('Records returned by FoxAPIs')
 
 export default new IntegrationDefinition({
-  name: 'foxapis',
+  name: 'foxapis/foxapis',
   version: '0.1.0',
   title: 'FoxAPIs',
   description: 'Sourced records on people, companies, funding, layoffs and executive changes',

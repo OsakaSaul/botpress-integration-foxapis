@@ -23,4 +23,4 @@ MIT licence.
 
 ---
 
-Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com), [GetFoxChat](https://getfoxchat.com) and [MentionFox](https://mentionfox.com). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .
+Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com/?utm_source=github&utm_medium=readme&utm_campaign=botpress-integration-foxapis), [GetFoxChat](https://getfoxchat.com/?utm_source=github&utm_medium=readme&utm_campaign=botpress-integration-foxapis) and [MentionFox](https://mentionfox.com/?utm_source=github&utm_medium=readme&utm_campaign=botpress-integration-foxapis). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .

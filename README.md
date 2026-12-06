@@ -20,3 +20,7 @@ Needs a Botpress workspace login (not stored here).
 3. Hub review, per https://botpress.com/docs/integrations/sdk/integration/publish-your-integration-on-botpress-hub/: display information set, configuration asks for the key, an example bot that uses the integration, then send it to the Hub team for approval. The title must not contain "Botpress" and the icon must not use the Botpress logo.
 
 MIT licence.
+
+---
+
+Part of the Fox family, made by one developer: [FoxAPIs](https://foxapis.com), [FoxPlug](https://foxplug.com), [GetFoxChat](https://getfoxchat.com) and [MentionFox](https://mentionfox.com). Every product is listed at https://github.com/OsakaSaul/OsakaSaul .
